@@ -1,4 +1,8 @@
-const { override, useBabelRc } = require('customize-cra');
+const {
+  override,
+  useBabelRc,
+  removeModuleScopePlugin,
+} = require('customize-cra');
 
 module.exports = override(
   //Enables dead code elimination during build time for env variables.
@@ -7,5 +11,6 @@ module.exports = override(
   //     'process.env.REACT_APP_API_BASE_URL': JSON.stringify(process.env.REACT_APP_API_BASE_URL),
   //   })
   // ),
+  removeModuleScopePlugin(),
   useBabelRc()
 );
